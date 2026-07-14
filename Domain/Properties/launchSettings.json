@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Casino.Domain": {
+      "commandName": "Project"
+    }
+  }
+}

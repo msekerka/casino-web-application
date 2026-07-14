@@ -1,0 +1,152 @@
+﻿@model GameTokenViewModel
+@{
+    ViewData["Title"] = "Ruleta";
+}
+
+<div class="bg-gradient text-white py-5 mb-5" style="background: linear-gradient(135deg, #c31432 0%, #240b36 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-3 fw-bold mb-3">
+                    <i class="bi bi-circle-fill text-danger"></i> Ruleta
+                </h1>
+                <p class="lead mb-0">Vsaď na číslo a zkus své štěstí!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-header bg-danger text-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0"><i class="bi bi-circle"></i> Ruleta Hra</h4>
+                            <span class="badge bg-warning text-dark fs-6">
+                                <i class="bi bi-coin"></i> Sázka: <span id="betAmount">10</span> tokenů
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="roulette-container mx-auto position-relative" style="width: 300px; height: 300px;">
+                                <div class="roulette-wheel" id="rouletteWheel">
+                                    <div class="wheel-center">
+                                        <div class="winning-number" id="winningNumber">?</div>
+                                    </div>
+                                    <div class="wheel-pointer"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-4" id="gameStatus" style="min-height: 60px;">
+                            <h4 class="text-primary">Vyber typ sázky a roztočte kolo!</h4>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-cursor"></i> Typ sázky:</h5>
+                            <div class="row g-3" id="betTypeSelection">
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-danger w-100 bet-type-btn" data-type="red">
+                                        <i class="bi bi-square-fill text-danger"></i> Červená (2x)
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-dark w-100 bet-type-btn" data-type="black">
+                                        <i class="bi bi-square-fill text-dark"></i> Černá (2x)
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-success w-100 bet-type-btn" data-type="green">
+                                        <i class="bi bi-square-fill text-success"></i> Zelená 0 (35x)
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-info w-100 bet-type-btn" data-type="even">
+                                        <i class="bi bi-calculator"></i> Sudé (2x)
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-warning w-100 bet-type-btn" data-type="odd">
+                                        <i class="bi bi-calculator-fill"></i> Liché (2x)
+                                    </button>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-primary w-100 bet-type-btn" data-type="number">
+                                        <i class="bi bi-hash"></i> Konkrétní číslo (35x)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="numberSelection" class="mt-4 d-none">
+                                <h6 class="fw-bold mb-3">Vyber číslo (0-36):</h6>
+                                <div class="row g-2">
+                                    @for (int i = 0; i <= 36; i++)
+                                    {
+                                        var btnClass = i == 0 ? "btn-success" : "btn-outline-secondary";
+                                        <div class="col-2 col-md-1">
+                                            <button class="btn @btnClass btn-sm w-100 number-btn" data-number="@i">@i</button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        @foreach (var game in Model.Games.Where(g => g.Name == "Ruleta"))
+                        {
+                            <div class="mb-4">
+                                <label for="betRange" class="form-label fw-bold">Výše sázky:</label>
+                                <input type="range" class="form-range" id="betRange" min="@game.MinBet" max="@game.MaxBet" step="@game.MinBet" value="@game.MinBet">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">@game.MinBet tokenů</small>
+                                    <small class="text-muted">@game.MaxBet tokenů</small>
+                                </div>
+                            </div>
+                        }
+
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-danger btn-lg" id="spinButton" disabled>
+                                <i class="bi bi-arrow-clockwise"></i> Roztočit kolo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Pravidla hry</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li class="mb-2"><strong>Červená/Černá:</strong> Výhra 2x sázky</li>
+                                    <li class="mb-2"><strong>Sudé/Liché:</strong> Výhra 2x sázky</li>
+                                    <li class="mb-2"><strong>Zelená (0):</strong> Výhra 35x sázky</li>
+                                    <li class="mb-2"><strong>Konkrétní číslo:</strong> Výhra 35x sázky</li>
+                                    <li class="mb-2"><strong>Červená čísla:</strong> 1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36</li>
+                                    <li><strong>Černá čísla:</strong> 2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles
+{
+
+    <link rel="stylesheet" href="~/css/Ruleta.css" / >
+
+}
+
+@section Scripts
+{
+    <script src="~/js/Ruleta.js"></script>
+}

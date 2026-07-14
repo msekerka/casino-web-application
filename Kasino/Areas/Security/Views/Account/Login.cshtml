@@ -1,0 +1,106 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Přihlášení";
+}
+
+<div class="min-vh-100 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="mb-3">
+                                <i class="bi bi-suit-spade-fill text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="fw-bold mb-2">Vítejte zpět!</h2>
+                            <p class="text-muted">Přihlaste se do svého účtu</p>
+                        </div>
+
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-outline-primary btn-lg" type="button">
+                                <i class="bi bi-facebook"></i> Přihlásit přes Facebook
+                            </button>
+                            <button class="btn btn-outline-danger btn-lg" type="button">
+                                <i class="bi bi-google"></i> Přihlásit přes Google
+                            </button>
+                        </div>
+
+                        <div class="position-relative my-4">
+                            <hr class="text-muted">
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted">NEBO</span>
+                        </div>
+
+                        <form asp-action="Login" method="post">
+                            @if (Model?.LoginFailed == true)
+                            {
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-exclamation-triangle-fill"></i> <strong>Přihlášení selhalo!</strong> Zkontrolujte své přihlašovací údaje.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            }
+
+
+                            <div class="mb-3">
+                                <label asp-for="Username" class="form-label fw-bold">
+                                    <i class="bi bi-person"></i> Uživatelské jméno
+                                </label>
+                                <input asp-for="Username"
+                                       type="text"
+                                       class="form-control form-control-lg"
+                                       placeholder="Zadejte uživatelské jméno"
+                                       autofocus>
+                                <span asp-validation-for="Username" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label fw-bold">
+                                    <i class="bi bi-lock"></i> Heslo
+                                </label>
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control form-control-lg"
+                                       placeholder="Zadejte heslo">
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <a href="#" class="text-decoration-none small">Zapomenuté heslo?</a>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button class="btn btn-primary btn-lg" type="submit">
+                                    <i class="bi bi-box-arrow-in-right"></i> Přihlásit se
+                                </button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="text-muted mb-2">Ještě nemáte účet?</p>
+                            <a asp-action="Register" class="btn btn-outline-success btn-lg w-100">
+                                <i class="bi bi-person-plus"></i> Vytvořit nový účet
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 text-white">
+                    <p class="mb-0">
+                        <i class="bi bi-shield-check"></i> Vaše data jsou v bezpečí
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/Login.css" />
+}
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

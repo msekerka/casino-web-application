@@ -1,0 +1,101 @@
+﻿@model GameTokenViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="bg-dark text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-3 fw-bold mb-3">
+                    <i class="bi bi-suit-spade-fill text-danger"></i>
+                    Kasíno Rakudo!
+                    <i class="bi bi-suit-heart-fill text-danger"></i>
+                </h1>
+                <p class="lead mb-4">Zkuste své štěstí!</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        <i class="bi bi-trophy-fill"></i> Top hodnocené hry
+                    </span>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="bi bi-controller"></i> Momentálně dostupné hry: @(Model?.Games?.Count ?? 0)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model != null && Model.Games != null && Model.Games.Count > 0)
+{
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-2 text-light">
+                        <i class="bi bi-controller"></i> Dostupné hry
+                    </h2>
+                    <hr class="w-25 mx-auto border-3 border-primary opacity-75">
+                </div>
+            </div>
+
+            <div class="row gx-4 gx-lg-5 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4">
+                @foreach (var game in Model.Games)
+                {
+                    <div class="col mb-4">
+                        <div class="card h-100 shadow-sm border-0 game-card">
+                            <div class="position-relative overflow-hidden">
+                                <img class="card-img-top" src="@game.ImageSrc" alt="@game.Name" style="height: 200px; object-fit: cover;" />
+                                <div class="position-absolute top-0 end-0 m-2">
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-fire"></i> Novinka
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="text-center mb-3">
+                                    <h5 class="fw-bold mb-2">@game.Name</h5>
+
+
+                                    <p class="text-muted small mb-0">@game.Description</p>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-white border-0 p-4 pt-0 mt-auto">
+                                <div class="d-grid">
+                                    @{
+                                        string actionName = game.Name switch
+                                        {
+                                            "Kostky" => "Kotky",
+                                            "Ruleta" => "Ruleta",
+                                            "Blackjack" => "JackBlack",
+                                            _ => "Index"
+                                        };
+                                    }
+                                    <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="@actionName">
+                                        <i class="bi bi-play-circle-fill"></i> Hrát
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-6 mx-auto text-center">
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle-fill fs-1 d-block mb-3"></i>
+                    <h4 class="alert-heading">Žádná hra...</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

@@ -1,0 +1,138 @@
+﻿@model Game
+@{
+    ViewData["Title"] = "Přidat hru";
+}
+
+<div class="bg-gradient text-white py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-plus-circle-fill"></i> Přidat novou hru
+                </h1>
+                <p class="lead mb-0">Rozšiř katalog her o novou atrakci</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header bg-primary text-white py-4">
+                        <h4 class="mb-0 text-center">
+                            <i class="bi bi-controller"></i> Informace o hře
+                        </h4>
+                    </div>
+                    <div class="card-body p-5">
+                        <form asp-action="Add" method="post">
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-bold" asp-for="Name">
+                                    <i class="bi bi-tag-fill"></i> Název hry
+                                </label>
+                                <input class="form-control form-control-lg"
+                                       asp-for="Name"
+                                       placeholder="např. BlackJack, Ruleta, Kostky">
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                                <div class="form-text">
+                                    <i class="bi bi-info-circle"></i> Zadej jedinečný název hry
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold" asp-for="Description">
+                                    <i class="bi bi-card-text"></i> Popis
+                                </label>
+                                <textarea class="form-control form-control-lg"
+                                          asp-for="Description"
+                                          rows="4"
+                                          placeholder="Zadej popis hry, pravidla a zajímavosti..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                                <div class="form-text">
+                                    <i class="bi bi-info-circle"></i> Stručný popis, který uvidí hráči
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="form-label fw-bold" asp-for="MinBet">
+                                        <i class="bi bi-coin"></i> Minimální sázka
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <input class="form-control"
+                                               asp-for="MinBet"
+                                               type="number"
+                                               min="1"
+                                               placeholder="10">
+                                        <span class="input-group-text bg-light">tokenů</span>
+                                    </div>
+                                    <span asp-validation-for="MinBet" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold" asp-for="MaxBet">
+                                        <i class="bi bi-cash-stack"></i> Maximální sázka
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <input class="form-control"
+                                               asp-for="MaxBet"
+                                               type="number"
+                                               min="1"
+                                               placeholder="1000">
+                                        <span class="input-group-text bg-light">tokenů</span>
+                                    </div>
+                                    <span asp-validation-for="MaxBet" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold" asp-for="ImageSrc">
+                                    <i class="bi bi-image"></i> Obrázek
+                                </label>
+                                <input class="form-control form-control-lg"
+                                       asp-for="ImageSrc"
+                                       type="text"
+                                       id="imageInput">
+                                <span asp-validation-for="ImageSrc" class="text-danger small"></span>
+                                <div class="form-text">
+                                    <i class="bi bi-info-circle"></i> Zadejte obrázek (ideálně 400x300px)
+                                </div>
+
+                                <div id="imagePreview" class="mt-3 d-none">
+                                    <p class="small text-muted mb-2"><strong>Náhled obrázku:</strong></p>
+                                    <img id="previewImg" src="" alt="Náhled" class="img-thumbnail" style="max-width: 300px; max-height: 200px;">
+                                </div>
+                            </div>
+
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-check-circle"></i> Přidat hru
+                                </button>
+                                <a asp-action="Select" class="btn btn-outline-secondary btn-lg">
+                                    <i class="bi bi-arrow-left"></i> Zpět na seznam
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/game_add.css" />
+}
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/validations/DescriptionMinLength20.js"></script>
+
+    <script src="~/js/game_add.js"></script>
+}

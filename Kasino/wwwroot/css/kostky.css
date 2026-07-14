@@ -1,0 +1,10 @@
+﻿.dice-box {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.dice-box:hover {
+    transform: scale(1.05);
+}

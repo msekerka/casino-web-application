@@ -1,0 +1,62 @@
+﻿.roulette-wheel {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: conic-gradient( #dc3545 0deg 10deg, #212529 10deg 20deg, #dc3545 20deg 30deg, #212529 30deg 40deg, #dc3545 40deg 50deg, #212529 50deg 60deg, #dc3545 60deg 70deg, #212529 70deg 80deg, #dc3545 80deg 90deg, #212529 90deg 100deg, #dc3545 100deg 110deg, #212529 110deg 120deg, #dc3545 120deg 130deg, #212529 130deg 140deg, #dc3545 140deg 150deg, #212529 150deg 160deg, #dc3545 160deg 170deg, #212529 170deg 180deg, #dc3545 180deg 190deg, #212529 190deg 200deg, #dc3545 200deg 210deg, #212529 210deg 220deg, #dc3545 220deg 230deg, #212529 230deg 240deg, #dc3545 240deg 250deg, #212529 250deg 260deg, #dc3545 260deg 270deg, #212529 270deg 280deg, #dc3545 280deg 290deg, #212529 290deg 300deg, #dc3545 300deg 310deg, #212529 310deg 320deg, #dc3545 320deg 330deg, #212529 330deg 340deg, #dc3545 340deg 350deg, #212529 350deg 360deg );
+    border: 10px solid #ffc107;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #ffc107;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.winning-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #212529;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid #ffc107;
+    z-index: 10;
+}
+
+.spinning {
+    animation: spin 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.bet-type-btn.active {
+    background-color: var(--bs-primary);
+    color: white;
+    border-color: var(--bs-primary);
+}
+
+.number-btn.selected {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+

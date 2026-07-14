@@ -1,0 +1,179 @@
+﻿@model IList<Token>
+@{
+    ViewData["Title"] = "Tokeny";
+}
+
+
+<div class="bg-gradient text-white py-5 mb-5" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-3 fw-bold mb-3">
+                    <i class="bi bi-coin"></i> Správa tokenů
+                </h1>
+                <p class="lead mb-0">Spravuj své herní tokeny a sleduj transakce</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-4">
+    <div class="container">
+        <div class="mb-4">
+            <a asp-action="Add" class="btn btn-warning btn-lg shadow">
+                <i class="bi bi-plus-circle"></i> Přidat tokeny
+            </a>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-wallet2 text-primary fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Celkem transakcí</h6>
+                            <h2 class="fw-bold mb-0">@Model.Count</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-arrow-up-circle text-success fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Celkem přidáno</h6>
+                            <h2 class="fw-bold text-success mb-0">@Model.Where(t => t.Type.ToLower() == "deposit").Sum(t => t.Amount)</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-arrow-down-circle text-danger fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Celkem odebráno</h6>
+                            <h2 class="fw-bold text-danger mb-0">
+                                @Model.Sum(t => t.Type.ToLower() == "withdraw" || t.Type.ToLower() == "withdrawal" ? -t.Amount : 0)
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="bi bi-list-ul"></i> Historie tokenů</h4>
+                        <span class="badge bg-warning text-dark">@Model.Count záznamů</span>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">
+                                        <i class="bi bi-hash"></i> ID
+                                    </th>
+
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-person"></i> Uživatel ID
+                                    </th>
+
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-cash-coin"></i> Množství
+                                    </th>
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-tag"></i> Typ
+                                    </th>
+
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-calendar"></i> Datum
+                                    </th>
+
+                                    <th scope="col" class="text-center py-3">
+                                        <i class="bi bi-trash"></i> Akce
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Count; ++i)
+                                {
+                                    Token token = Model[i];
+                                    string amountClass = token.Type.ToLower() == "withdraw" || token.Type.ToLower() == "withdrawal"
+                                    ? "text-danger"
+                                    : "text-success";
+
+                                    string amountIcon = token.Type.ToLower() == "withdraw" || token.Type.ToLower() == "withdrawal"
+                                    ? "bi-dash-circle-fill"
+                                    : "bi-plus-circle-fill";
+
+                                    string typeClass = token.Type == "Deposit" ? "bg-success" : token.Type == "Withdrawal" ? "bg-danger" : "bg-primary";
+
+                                    <tr>
+                                        <th scope="row" class="px-4 py-3 text-muted">#@token.Id</th>
+
+                                        <td class="py-3 fw-semibold">
+                                            @token.UserId
+                                        </td>
+
+                                        <td class="py-3">
+                                            <span class="fw-bold @amountClass">
+                                                <i class="bi @amountIcon"></i> @token.Amount
+                                            </span>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="badge @typeClass">@token.Type</span>
+                                        </td>
+
+                                        <td class="py-3 text-muted small">
+                                            @token.Date.ToString("dd.MM.yyyy HH:mm")
+                                        </td>
+
+                                        <td class="text-center py-3">
+                                            <a asp-action="Delete"
+                                                                       asp-route-id="@token.Id"
+                                                                       onclick="return ConfirmDelete();"
+                                                                       class="btn btn-sm btn-outline-danger"
+                                                                       title="Smazat">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="card border-0 shadow-sm text-center py-5">
+                        <div class="card-body">
+                            <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+                            <h3 class="mt-4 mb-3">Žádné tokeny</h3>
+                            <p class="text-muted mb-4">Bohužel nemáš zatím žádné tokeny. Začni přidáním prvních tokenů!</p>
+                            <a asp-action="Add" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle"></i> Přidat první tokeny
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+
+
+@section Scripts
+{
+    <script src="~/js/dialogs.js"></script>
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/token_select.css" />
+}

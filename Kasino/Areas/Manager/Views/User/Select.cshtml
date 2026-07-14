@@ -1,0 +1,197 @@
+﻿@model IList<Casino.Infrastructure.Identity.User>
+@{
+    ViewData["Title"] = "Správa uživatelů";
+}
+
+<div class="bg-gradient text-white py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-people-fill"></i> Správa uživatelů
+                </h1>
+                <p class="lead mb-0">Přehled a správa všech registrovaných uživatelů</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people text-primary fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Celkem uživatelů</h6>
+                            <h2 class="fw-bold mb-0">@Model.Count</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-coin text-warning fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Celkem tokenů</h6>
+                            <h2 class="fw-bold text-warning mb-0">@Model.Sum(u => u.CurrentTokens)</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up text-info fs-1 mb-2"></i>
+                            <h6 class="text-muted text-uppercase mb-2">Průměr tokenů</h6>
+                            <h2 class="fw-bold text-info mb-0">@((int)Model.Average(u => u.CurrentTokens))</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8 mb-3 mb-md-0">
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Hledat podle jména nebo emailu...">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select" id="sortSelect">
+                                <option value="">Seřadit podle...</option>
+                                <option value="name">Jméno (A-Z)</option>
+                                <option value="tokens-high">Tokeny (nejvíce)</option>
+                                <option value="tokens-low">Tokeny (nejméně)</option>
+                                <option value="id">ID</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="bi bi-list-ul"></i> Seznam uživatelů</h4>
+                        <span class="badge bg-warning text-dark">@Model.Count uživatelů</span>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" id="usersTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">
+                                        <i class="bi bi-hash"></i> ID
+                                    </th>
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-person-circle"></i> Uživatelské jméno
+                                    </th>
+                                    <th scope="col" class="py-3">
+                                        <i class="bi bi-envelope"></i> Email
+                                    </th>
+                                    <th scope="col" class="py-3 text-center">
+                                        <i class="bi bi-coin"></i> Aktuální tokeny
+                                    </th>
+                                    <th scope="col" class="py-3 text-center">
+                                        <i class="bi bi-shield"></i> Role
+                                    </th>
+                                    <th scope="col" class="text-center py-3">
+                                        <i class="bi bi-gear"></i> Akce
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model)
+                                {
+                                    var tokenBadgeClass = "bg-success";
+                                    var roleIcon = user.Id == 1 ? "bi-shield-fill-check" :
+                                    user.Id == 2 ? "bi-shield-check" : "bi-person";
+                                    var roleText = user.Id == 1 ? "Admin" :
+                                    user.Id == 2 ? "Manager" : "Hráč";
+                                    var roleBadge = user.Id == 1 ? "bg-danger" :
+                                    user.Id == 2 ? "bg-warning text-dark" : "bg-info";
+
+                                    <tr>
+                                        <th scope="row" class="px-4 py-3 text-muted align-middle">#@user.Id</th>
+                                        <td class="py-3 align-middle">
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                                     style="width: 40px; height: 40px;">
+                                                    <strong>@user.UserName?.Substring(0, 1).ToUpper()</strong>
+                                                </div>
+                                                <strong>@user.UserName</strong>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 align-middle">
+                                            <i class="bi bi-envelope-fill text-muted"></i> @user.Email
+                                        </td>
+                                        <td class="py-3 align-middle text-center">
+                                            <span class="badge @tokenBadgeClass fs-6">@user.CurrentTokens</span>
+                                        </td>
+                                        <td class="py-3 align-middle text-center">
+                                            <span class="badge @roleBadge">
+                                                <i class="bi @roleIcon"></i> @roleText
+                                            </span>
+                                        </td>
+                                        <td class="text-center py-3 align-middle">
+                                            @if (User.IsInRole("Admin") && user.Id != 1 || User.IsInRole("Manager") && user.Id != 1 && user.Id != 2)
+                                            {
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Delete"
+                                                       asp-route-id="@user.Id"
+                                                       onclick="return ConfirmDelete();"
+                                                       class="btn btn-sm btn-outline-danger"
+                                                       title="Smazat">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    <i class="bi bi-lock-fill"></i> Chráněný
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="card border-0 shadow-sm text-center py-5">
+                        <div class="card-body">
+                            <i class="bi bi-people text-muted" style="font-size: 5rem;"></i>
+                            <h3 class="mt-4 mb-3">Žádní uživatelé</h3>
+                            <p class="text-muted mb-0">V systému nejsou registrováni žádní uživatelé.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/user_select.css" />
+}
+
+@section Scripts
+{
+    <script src="~/js/dialogs.js"></script>
+    
+    <script src="~/js/user_select.js"></script>
+}

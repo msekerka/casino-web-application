@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11205.157
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Casino", "Kasino\Casino.csproj", "{D8B4AE1A-9A5B-47CF-A523-3D6B6DC8B89C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Casino.Domain", "Domain\Casino.Domain.csproj", "{78CC7EB8-0B18-4441-8041-2CFEDD9C2E2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Casino.Infrastructure", "Casino.Infrastructure\Casino.Infrastructure.csproj", "{91F5C64C-204F-4200-BBAF-54481F4165DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Casino.Application", "Casino.Application\Casino.Application.csproj", "{4A7A9DDD-3D7F-4CBA-A21C-C361672E07FD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8B4AE1A-9A5B-47CF-A523-3D6B6DC8B89C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8B4AE1A-9A5B-47CF-A523-3D6B6DC8B89C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8B4AE1A-9A5B-47CF-A523-3D6B6DC8B89C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8B4AE1A-9A5B-47CF-A523-3D6B6DC8B89C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78CC7EB8-0B18-4441-8041-2CFEDD9C2E2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78CC7EB8-0B18-4441-8041-2CFEDD9C2E2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78CC7EB8-0B18-4441-8041-2CFEDD9C2E2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78CC7EB8-0B18-4441-8041-2CFEDD9C2E2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91F5C64C-204F-4200-BBAF-54481F4165DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91F5C64C-204F-4200-BBAF-54481F4165DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91F5C64C-204F-4200-BBAF-54481F4165DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91F5C64C-204F-4200-BBAF-54481F4165DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A7A9DDD-3D7F-4CBA-A21C-C361672E07FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A7A9DDD-3D7F-4CBA-A21C-C361672E07FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A7A9DDD-3D7F-4CBA-A21C-C361672E07FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A7A9DDD-3D7F-4CBA-A21C-C361672E07FD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
